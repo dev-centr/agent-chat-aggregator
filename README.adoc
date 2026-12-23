@@ -1,0 +1,48 @@
+= Agent Chat Aggregator
+:toc:
+
+Master aggregate changelog and hierarchical topic timeline for AI agent work across machines, harnesses, and multi-level stores.
+
+https://docs.devcentr.org/tools/agent-chat-aggregator/[Explore the docs »]
+
+image::docs/modules/agent-chat-aggregator/images/architecture.svg[Agent Chat Aggregator multi-store deduplication and A2UI v1.0 architecture diagram]
+
+== Highlights
+
+* **Canonical topic hierarchy (`<scope>/<project>/<topic...>`)** with progressive concretization (`emerging` -> `concreted` at 3+ entries or pin) and secondary cross-links (`also_in[]`).
+* **3 stable preset lenses:** `By Topic` (default), `By Harness`, and `By Machine` — spatial memory stays anchored while runtime provenance stays queryable.
+* **Multi-level deduplicated stores:** subscribe simultaneously to `personal`, `org`, `team`, and `domain` stores backed by local SQLite, synced folders (Google Drive for Desktop, OneDrive, Syncthing), Google Drive REST API v3, or cloud-hosted HTTP instances. Deduplicated by SHA-256 `entry_hash`; view state clears globally across every subscribed store.
+* **A2UI v1.0 + SolidJS v2.0+ renderer (`@a2ui/solid`):** home analytics, charts, timeline cards, and entry detail pages render directly from declarative A2UI v1.0 surfaces using the `agent-changelog/v1` catalog (forked at `dev-centr/a2ui`).
+* **Neutral default themes:** ships with `@devcentr/theme-engine` defaulting to cool near-neutral `Day` (light) and `Dusk` (dark).
+* **Performant D + `tgc` backend:** runs both as a detached local engine for the Tauri v2 desktop app (`127.0.0.1:17390` + Named Pipe) and as a cloud/Docker server (`agent-chat-aggregator serve`).
+
+== Quick start
+
+[source,powershell]
+----
+agent-chat-aggregator status --json
+agent-chat-aggregator topics --json
+agent-chat-aggregator file --topic dev-centr/_workspace/junctions --also-in dlang-supplemental/dui --title "Remove stray junction" --summary "Removed safely and rewired worktrees." --harness antigravity --json
+agent-chat-aggregator ingest --since 14d --json
+agent-chat-aggregator analytics --json
+----
+
+== Build from source
+
+[source,powershell]
+----
+dub test --compiler=ldc2 --config=unittest
+dub build --compiler=ldc2 --build=release --config=application
+pnpm install
+pnpm --filter @a2ui/solid test
+pnpm --filter agent-chat-aggregator-desktop build
+.\scripts\build-installer.ps1 -Plugin nsis
+----
+
+== Cloud hosting (Docker)
+
+[source,bash]
+----
+docker build -t agent-chat-aggregator .
+docker run -d -p 17390:17390 -v aca-data:/data -e ACA_AUTH_TOKEN=replace-me agent-chat-aggregator
+----

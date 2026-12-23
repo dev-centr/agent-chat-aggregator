@@ -1,0 +1,19 @@
+// Project typeface lock (skill: font-project-lock)
+fonts {
+  preference "oss"
+  catalog "dev-centr/agent-rules/catalogs/project-typefaces.kdl"
+
+  role "ui_sans" {
+    face "plus-jakarta-sans"
+    tier "oss"
+    license "OFL-1.1"
+    fontsource "@fontsource-variable/plus-jakarta-sans"
+  }
+
+  role "ui_mono" {
+    face "jetbrains-mono"
+    tier "oss"
+    license "OFL-1.1"
+    fontsource "@fontsource-variable/jetbrains-mono"
+  }
+}

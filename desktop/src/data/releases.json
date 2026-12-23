@@ -1,0 +1,42 @@
+{
+  "app": "Agent Chat Aggregator",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "summary": "Initial release with deduplicated multi-level stores, progressive hierarchical topic timelines, neutral Day/Dusk themes, and an A2UI v1.0 SolidJS renderer.",
+      "fullNotesHost": "GitHub",
+      "fullNotesUrl": "https://github.com/dev-centr/agent-chat-aggregator/releases/tag/v0.1.0",
+      "items": [
+        {
+          "icon": "layers",
+          "title": "Hierarchical topic timelines with 3 stable lenses",
+          "body": "Files agent updates under <scope>/<project>/<topic...> so work stays grouped by outcome instead of scattering across machines or bots. Switch lenses between By Topic, By Harness, and By Machine without moving any stored record."
+        },
+        {
+          "icon": "database",
+          "title": "Deduplicated multi-level stores",
+          "body": "Subscribe to personal, org, team, and domain stores simultaneously using local SQLite, synced folders (Google Drive for Desktop, OneDrive, Syncthing), Google Drive API v3, or cloud HTTP instances. Marking an entry viewed clears it across every store."
+        },
+        {
+          "icon": "sparkles",
+          "title": "A2UI v1.0 SolidJS v2 renderer",
+          "body": "Home analytics, charts, timelines, and entry details render directly from declarative A2UI v1.0 payloads using @a2ui/solid and the agent-changelog/v1 catalog. Inspect the raw JSON surface at any time from the header."
+        },
+        {
+          "icon": "palette",
+          "title": "Neutral Day and Dusk default themes",
+          "body": "Opens on cool near-neutral Day (light) and Dusk (dark) presets via @devcentr/theme-engine, following your OS color scheme automatically.",
+          "settingTarget": "settings-theme",
+          "actionLabel": "Open this setting"
+        },
+        {
+          "icon": "shield",
+          "title": "Updates and diagnostics built in",
+          "body": "Check for updates, copy redacted debug info, export debug dumps, and open rotating logs directly from Settings.",
+          "settingTarget": "settings-updates",
+          "actionLabel": "Open this setting"
+        }
+      ]
+    }
+  ]
+}

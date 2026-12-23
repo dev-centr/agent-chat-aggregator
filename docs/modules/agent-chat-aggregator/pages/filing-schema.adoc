@@ -1,0 +1,33 @@
+= Canonical filing schema
+
+The default canonical hierarchy is `<scope>/<project>/<topic...>`:
+
+[source,text]
+----
+dev-centr/_workspace/junctions-and-worktrees
+dlang-supplemental/dui/text-editor
+desktop-tooling/notorious/checklist-ui
+----
+
+== Why not `<Machine>/<Harness>/<Project>`?
+
+HCI and Personal Information Management research (Kaptelinin's Activity Theory / UMEA; Bergman & Whittaker's project fragmentation studies; Boardman & Sasse's cross-tool PIM work) shows that humans organize and revisit work by *goal/project outcome*, not by the tool or workstation that produced it.
+Putting machine or harness at the root scatters one project across bots and machines.
+
+== Cross-cutting changes
+
+Each entry has one canonical `primaryTopic` plus optional secondary links (`alsoIn[]`).
+For example, removing the stray `dlang-supplemental` junction inside `dev-centr` files under `dev-centr/_workspace/junctions-and-worktrees` with `alsoIn: ["dlang-supplemental/dui", "dev-centr/ibex-install-builder", "dev-centr/rundock"]`.
+
+== Progressive concretization
+
+Topics start as `emerging` and automatically promote to `concreted` once they accumulate 3+ distinct entries (or immediately via `topics concrete --pin`).
+Agents query `agent-chat-aggregator topics --json` before filing to reuse existing concreted nodes and resolve aliases.
+
+== Stable lenses
+
+Presentation keeps spatial memory anchored on *By Topic* while offering two locked alternate lenses over the same deduplicated rows:
+
+* *By Topic* (default): `<scope>/<project>/<topic...>`
+* *By Harness*: `<harness>/<scope>/<project>`
+* *By Machine*: `<machine>/<harness>/<project>`

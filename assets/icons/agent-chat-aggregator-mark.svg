@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="acaMarkTitle acaMarkDesc">
+  <title id="acaMarkTitle">Agent Chat Aggregator</title>
+  <desc id="acaMarkDesc">App icon tile: editorial slate rounded square framing layered ledger cards with three converging timeline streams uniting into a slate-teal branch node and single master output timeline.</desc>
+  <defs>
+    <linearGradient id="acaMarkTile" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="128">
+      <stop offset="0" stop-color="#252C3A"/>
+      <stop offset="1" stop-color="#181D27"/>
+    </linearGradient>
+    <linearGradient id="acaMarkBack" gradientUnits="userSpaceOnUse" x1="30" y1="16" x2="112" y2="98">
+      <stop offset="0" stop-color="#52A3A0"/>
+      <stop offset="1" stop-color="#2F6F6D"/>
+    </linearGradient>
+    <linearGradient id="acaMarkFront" gradientUnits="userSpaceOnUse" x1="16" y1="30" x2="98" y2="112">
+      <stop offset="0" stop-color="#F5F7FA"/>
+      <stop offset="1" stop-color="#E2E7EF"/>
+    </linearGradient>
+    <linearGradient id="acaMarkNode" gradientUnits="userSpaceOnUse" x1="57.1" y1="59.6" x2="79.9" y2="82.4">
+      <stop offset="0" stop-color="#52A3A0"/>
+      <stop offset="1" stop-color="#2F6F6D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Restrained editorial slate rounded-square tile with crisp rim -->
+  <rect width="128" height="128" rx="28" fill="url(#acaMarkTile)"/>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="#353F52" stroke-width="2"/>
+
+  <!-- Centered converging ledger emblem (shared geometry) -->
+  <g transform="translate(64 64) scale(0.80) translate(-64 -64)">
+    <path fill="url(#acaMarkBack)" d="M 32.144 24 A 16 16 0 0 1 46 16 L 96 16 A 16 16 0 0 1 112 32 L 112 82 A 16 16 0 0 1 104 95.856 L 104 46 A 22 22 0 0 0 82 24 Z"/>
+    <path fill="url(#acaMarkFront)" d="M 16 46 A 16 16 0 0 1 32 30 L 82 30 A 16 16 0 0 1 98 46 L 98 66.6 L 83.883 66.6 A 16 16 0 0 0 53.51 65.405 A 20.8 20.8 0 0 1 44.36 58.48 A 29.2 29.2 0 0 0 21 46.8 L 16 46.8 Z M 16 95.2 L 21 95.2 A 29.2 29.2 0 0 0 44.36 83.52 A 20.8 20.8 0 0 1 53.51 76.595 A 16 16 0 0 0 83.883 75.4 L 98 75.4 L 98 96 A 16 16 0 0 1 82 112 L 32 112 A 16 16 0 0 1 16 96 Z M 16 55.2 L 21 55.2 A 20.8 20.8 0 0 1 37.64 63.52 A 29.2 29.2 0 0 0 40.506 66.8 L 16 66.8 Z M 16 75.2 L 40.506 75.2 A 29.2 29.2 0 0 0 37.64 78.48 A 20.8 20.8 0 0 1 21 86.8 L 16 86.8 Z"/>
+    <path fill="url(#acaMarkNode)" fill-rule="evenodd" d="M 68.5 59.6 A 11.4 11.4 0 1 0 68.5 82.4 A 11.4 11.4 0 1 0 68.5 59.6 Z M 68.5 65.4 A 5.6 5.6 0 1 1 68.5 76.6 A 5.6 5.6 0 1 1 68.5 65.4 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "name": "agent-chat-aggregator-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@a2ui/solid": "workspace:*",
+    "@devcentr/app-essentials": "github:dev-centr/app-essentials#ea359818b357652d000018c0b19161c1534e892d",
+    "@devcentr/configui-web": "github:dev-centr/configui-binders#5ac1feee114a30d32ed350f032586d430c0b3028&path:/web",
+    "@devcentr/theme-engine": "github:dev-centr/theme-engine#1677bad7ce12e3da1d26441cf056d34001133f29",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "@kobalte/core": "^2.0.0",
+    "@solidjs/web": "^2.0.5",
+    "@tauri-apps/api": "^2.13.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "solid-js": "^2.0.5",
+    "tailwind-merge": "^3.5.0"
+  },
+  "devDependencies": {
+    "@solidjs/babel-plugin": "^2.0.3",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@tailwindcss/vite": "^4.2.2",
+    "@tauri-apps/cli": "^2.13.0",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.5"
+  }
+}

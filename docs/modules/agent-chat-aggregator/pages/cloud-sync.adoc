@@ -1,0 +1,11 @@
+= Multi-level stores and sync
+
+Stores are configured in `%LOCALAPPDATA%\DevCentr\AgentChatAggregator\stores.kdl` (override with `ACA_DATA_DIR`).
+Secret values are never written to `stores.kdl`; reference only env-var names (`token-env`) or external token-file paths (`token-file`).
+
+== Supported backends
+
+* `local`: machine-local SQLite WAL database only.
+* `folder`: append-only content-addressed JSON blobs (`blobs/<sha256>.json`), memberships (`memberships/<store_id>.jsonl`), and view logs (`views/<machine>.jsonl`) inside any synced folder (Google Drive for Desktop, OneDrive, Dropbox, Syncthing).
+* `gdrive`: Google Drive REST API v3 sync adapter (`folder-id` or `appDataFolder`, token read from `token-env` default `ACA_GDRIVE_TOKEN`).
+* `http`: cloud-hosted `agent-chat-aggregator serve` instance (`/v1/sync/export` and `/v1/sync/import`).

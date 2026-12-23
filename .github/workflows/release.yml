@@ -1,0 +1,109 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.22.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Verify version consistency
+        shell: pwsh
+        run: ./scripts/stamp-version.ps1
+      - name: Install JS deps
+        run: pnpm install --no-frozen-lockfile
+      - name: Build payload
+        shell: pwsh
+        run: ./scripts/build-payload.ps1
+      - name: Install Ibex
+        shell: pwsh
+        run: |
+          $tag = "v0.2.0"
+          $zip = "$env:TEMP\ibex.zip"
+          Invoke-WebRequest -Uri "https://github.com/dev-centr/ibex-install-builder/releases/download/$tag/ibex-windows-x64.zip" -OutFile $zip
+          Expand-Archive -Force $zip "$env:TEMP\ibex"
+          echo "$env:TEMP\ibex" >> $env:GITHUB_PATH
+      - name: Build NSIS installer
+        shell: pwsh
+        run: ./scripts/build-installer.ps1 -Plugin nsis -SkipPayload
+      - name: Emit update feed
+        shell: pwsh
+        run: ./scripts/make-feed.ps1 -OutDir dist -Tag "${{ github.ref_name }}"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: windows-release
+          path: |
+            dist/*setup*.exe
+            dist/latest.json
+            dist/SHA256SUMS.txt
+          retention-days: 14
+
+  publish:
+    needs: [windows-installer]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: windows-release
+          path: dist
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: dist/*
+          generate_release_notes: true
+
+  winget:
+    needs: [publish]
+    runs-on: windows-latest
+    if: ${{ secrets.WINGET_TOKEN != '' }}
+    steps:
+      - uses: vedantmgoyal9/winget-releaser@v2
+        with:
+          identifier: DevCentr.AgentChatAggregator
+          release-tag: ${{ github.ref_name }}
+          token: ${{ secrets.WINGET_TOKEN }}
+
+  homebrew:
+    needs: [publish]
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v5
+        with:
+          name: windows-release
+          path: dist
+      - name: Generate Homebrew formula
+        shell: pwsh
+        run: ./scripts/make-homebrew-formula.ps1 -SumsPath dist/SHA256SUMS.txt -OutPath dist/agent-chat-aggregator.rb -Tag "${{ github.ref_name }}"
+      - name: Bump dev-centr/homebrew-tap
+        env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          if [ -z "$TAP_TOKEN" ]; then
+            echo "::warning::HOMEBREW_TAP_TOKEN is not set; Formula/agent-chat-aggregator.rb generated but tap push skipped."
+            exit 0
+          fi
+          git clone "https://x-access-token:${TAP_TOKEN}@github.com/dev-centr/homebrew-tap.git" /tmp/tap
+          cp dist/agent-chat-aggregator.rb /tmp/tap/Formula/agent-chat-aggregator.rb
+          cd /tmp/tap
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Formula/agent-chat-aggregator.rb
+          git commit -m "agent-chat-aggregator ${{ github.ref_name }}" || exit 0
+          git push origin main

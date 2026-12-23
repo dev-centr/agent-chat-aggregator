@@ -1,0 +1,135 @@
+command "agent-chat-aggregator" {
+  title "Agent Chat Aggregator"
+  summary "Master aggregate changelog and hierarchical topic timeline for AI agent work"
+  description "Collects agent updates, commits, diffs, and optional A2UI v1.0 surfaces across machines, harnesses, and multi-level stores (personal, org, team, domain). Content is deduplicated by SHA-256 hash; view state is shared across every subscribed store."
+  homepage "https://docs.devcentr.org/tools/agent-chat-aggregator/"
+  docs "https://docs.devcentr.org/tools/agent-chat-aggregator/"
+  issues "https://github.com/dev-centr/agent-chat-aggregator/issues"
+
+  topic "examples" {
+    summary "Common first commands"
+    inline #true
+    example "Check local store health and deduplication counts" "agent-chat-aggregator status --json"
+    example "List existing concreted and emerging topics before filing" "agent-chat-aggregator topics --json"
+    example "File a deduplicated changelog entry with secondary cross-links" "agent-chat-aggregator file --topic dev-centr/_workspace/junctions --also-in dlang-supplemental/dui --title \"Remove stray junction\" --summary \"Removed junction safely and rewired worktrees.\" --harness antigravity --json"
+    example "Import recent sessions from local Chat Atlas" "agent-chat-aggregator ingest --since 14d --json"
+    example "Inspect unviewed analytics and commit totals" "agent-chat-aggregator analytics --json"
+  }
+
+  topic "commands" {
+    summary "Subcommands"
+    inline #true
+
+    topic "status" {
+      summary "Show database path, subscribed stores, entry/commit/unviewed counts, and dedup ratio"
+      content """
+        agent-chat-aggregator status [--json]
+        """
+    }
+
+    topic "version" {
+      summary "Print the release version"
+      content """
+        agent-chat-aggregator version [--json]
+        """
+    }
+
+    topic "stores" {
+      summary "List, add, subscribe, unsubscribe, or remove personal/org/team stores"
+      depends-on "status"
+      content """
+        agent-chat-aggregator stores list [--json]
+        agent-chat-aggregator stores add --id ID --label LABEL --level personal|org|team|domain --backend local|folder|gdrive|http [--path DIR] [--url URL] [--folder-id ID] [--token-env ENV] [--token-file PATH] [--json]
+        agent-chat-aggregator stores subscribe <id> [--json]
+        agent-chat-aggregator stores unsubscribe <id> [--json]
+        agent-chat-aggregator stores remove <id> [--json]
+
+        Secrets are never saved in stores.kdl. Provide only env-var names or external token-file paths.
+        """
+    }
+
+    topic "topics" {
+      summary "Inspect, pin/concrete, or alias hierarchical topics"
+      depends-on "stores"
+      content """
+        agent-chat-aggregator topics [--lens topic|harness|machine] [--json]
+        agent-chat-aggregator topics concrete <path> [--pin] [--alias TEXT] [--description TEXT] [--json]
+        agent-chat-aggregator topics merge <from-path> <into-path> [--json]
+
+        Default canonical hierarchy is <scope>/<project>/<topic...>. Topics auto-promote from emerging to concreted at 3 entries.
+        """
+    }
+
+    topic "file" {
+      summary "File a deduplicated changelog entry into a topic timeline"
+      depends-on "topics"
+      content """
+        agent-chat-aggregator file --topic PATH --title TEXT [--summary TEXT] [--body TEXT] [--body-file FILE] [--also-in PATH ...] [--store ID] [--harness NAME] [--model NAME] [--machine NAME] [--session-id ID] [--commit SHA:REPO:MSG ...] [--files N] [--add N] [--del N] [--a2ui-file FILE] [--json]
+
+        Reads JSON from stdin when --stdin is passed. Computes deterministic SHA-256 entry_hash so cross-store copies deduplicate automatically.
+        """
+    }
+
+    topic "ingest" {
+      summary "Import recent sessions from local Chat Atlas into the deduplicated store"
+      depends-on "file"
+      content """
+        agent-chat-aggregator ingest [--since DAYS] [--store ID] [--json]
+        """
+    }
+
+    topic "sync" {
+      summary "Synchronize content-addressed blobs, memberships, and view state across subscribed stores"
+      depends-on "stores"
+      content """
+        agent-chat-aggregator sync [--store ID] [--json]
+        """
+    }
+
+    topic "analytics" {
+      summary "Report unviewed entries, commits, daily series, and breakdowns"
+      depends-on "file"
+      content """
+        agent-chat-aggregator analytics [--days N] [--json]
+        """
+    }
+
+    topic "engine" {
+      summary "Run, inspect, or stop the detached local engine (SM-n)"
+      depends-on "sync"
+      content """
+        agent-chat-aggregator engine run [-listen HOST:PORT]
+        agent-chat-aggregator engine status [--json]
+        agent-chat-aggregator engine stop [--json]
+
+        Listens on 127.0.0.1:17390 (override ACA_HTTP_PORT) and Named Pipe \\\\.\\pipe\\devcentr-agent-chat-aggregator-v1.
+        """
+    }
+
+    topic "serve" {
+      summary "Host the API and built web SPA for local or cloud deployment"
+      depends-on "engine"
+      content """
+        agent-chat-aggregator serve [--host HOST] [--port PORT] [--static-dir DIR] [--auth-token-env ENV]
+        """
+    }
+
+    topic "gui" {
+      summary "Launch the desktop application when installed next to this CLI"
+      depends-on "engine"
+      content """
+        agent-chat-aggregator gui
+        """
+    }
+  }
+
+  topic "environment" {
+    summary "Environment variables"
+    content """
+      ACA_DATA_DIR       override directory containing aggregator.db and stores.kdl
+      ACA_HTTP_PORT      default HTTP port for engine/serve (default 17390)
+      ACA_AUTH_TOKEN     optional Bearer token for cloud-hosted serve instances
+      ACA_GDRIVE_TOKEN   default env var name read by gdrive store backends
+      """
+  }
+}

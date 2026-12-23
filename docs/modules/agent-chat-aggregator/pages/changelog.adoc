@@ -1,0 +1,4 @@
+= Changelog
+:changelog-scope: component
+
+* xref:changelog-details/2026-12-23--initial-release.adoc[2026-12-23 — v0.1.0 initial release]

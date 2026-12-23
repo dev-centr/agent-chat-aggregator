@@ -1,0 +1,32 @@
+name "agent-chat-aggregator"
+description "Machine-local and cloud-syncable master aggregate agent changelog with hierarchical topic timelines, analytics, and A2UI v1.0 surfaces."
+homepage "https://docs.devcentr.org/tools/agent-chat-aggregator/"
+authors "DevCentr"
+license "MIT"
+copyright "Copyright (c) 2026 DevCentr"
+
+targetName "agent-chat-aggregator"
+sourcePaths "source"
+importPaths "source"
+stringImportPaths "."
+
+dependency "tgc" version="~>0.2.0"
+dependency "prohelp" version="~>0.8.0"
+dependency "kdl" version="~>0.2.0"
+
+versions "Tgc_default"
+
+libs "user32" "advapi32" "ws2_32" platform="windows"
+libs "dl" platform="linux"
+
+configuration "application" {
+	targetType "executable"
+	mainSourceFile "source/app.d"
+	sourceFiles "assets/icons/app.res" platform="windows"
+}
+
+configuration "unittest" {
+	targetType "executable"
+	targetName "agent-chat-aggregator-tests"
+	mainSourceFile "source/app.d"
+}

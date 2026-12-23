@@ -1,0 +1,11 @@
+{
+  "name": "agent-chat-aggregator-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "test:a2ui": "pnpm --filter @a2ui/solid test",
+    "build:desktop": "pnpm --filter agent-chat-aggregator-desktop build",
+    "typecheck": "pnpm --filter agent-chat-aggregator-desktop typecheck"
+  }
+}

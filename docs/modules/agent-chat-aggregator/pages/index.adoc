@@ -1,0 +1,14 @@
+= Agent Chat Aggregator
+:description: Master aggregate changelog and hierarchical topic timelines for AI agent work.
+
+Agent Chat Aggregator provides a calm, HTML-styled visual changelog independent of individual repository changelogs and Antora docs hubs.
+Agents file structured updates, commit stats, and optional A2UI v1.0 surfaces into deduplicated stores; the client aggregates subscribed stores live across three stable hierarchy lenses.
+
+image::architecture.svg[Agent Chat Aggregator multi-store deduplication and A2UI v1.0 architecture diagram]
+
+== Core ideas
+
+* *Single source of truth:* Entries deduplicate across personal, org, team, and domain stores by SHA-256 `entry_hash`.
+* *Global viewed state:* Marking an entry viewed clears it across every subscribed store and lens.
+* *A2UI v1.0 native:* Home analytics, topic timelines, and entry detail pages render directly from declarative A2UI v1.0 payloads via `@a2ui/solid`.
+* *Neutral defaults:* Uses `@devcentr/theme-engine` defaulting to cool near-neutral *Day* (light) and *Dusk* (dark).

@@ -1,0 +1,26 @@
+// Ibex installer project (dev-centr/ibex-install-builder).
+installer {
+    name "Agent Chat Aggregator"
+    version "0.1.0"
+    id "org.devcentr.AgentChatAggregator"
+    publisher "DevCentr"
+    description "Master aggregate changelog and hierarchical topic timeline for AI agent work."
+    plugin "nsis"
+    exe "AgentChatAggregator.exe"
+    app-kind gui
+    start-menu-shortcut true
+    add-to-path true
+    path-mode "shim"
+    shim-scope "user"
+    shims {
+        shim "agent-chat-aggregator" target="engine/agent-chat-aggregator.exe"
+    }
+    extras {
+        installDir "$LOCALAPPDATA\\Programs\\AgentChatAggregator"
+        outFile "AgentChatAggregator-windows-x64-setup.exe"
+        requestExecutionLevel "user"
+    }
+    files {
+        file "*"
+    }
+}

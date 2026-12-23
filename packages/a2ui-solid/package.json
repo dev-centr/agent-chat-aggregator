@@ -1,0 +1,27 @@
+{
+  "name": "@a2ui/solid",
+  "version": "0.1.0",
+  "description": "SolidJS v2.0+ renderer for A2UI v1.0 surfaces, Basic Catalog, VegaChart, and DevCentr Agent Changelog Catalog.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./processor": "./src/processor.ts",
+    "./types": "./src/types.ts"
+  },
+  "scripts": {
+    "test": "node --test tests/processor.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@solidjs/web": ">=2.0.0 <3",
+    "solid-js": ">=2.0.0 <3"
+  },
+  "devDependencies": {
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5",
+    "typescript": "^6.0.2"
+  }
+}

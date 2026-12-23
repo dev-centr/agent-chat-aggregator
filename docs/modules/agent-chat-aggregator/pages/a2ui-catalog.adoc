@@ -1,0 +1,10 @@
+= A2UI v1.0 catalog
+
+Agent Chat Aggregator uses our fork (`dev-centr/a2ui`, branch `feat/solid-renderer-and-changelog-catalog`) with:
+
+* Catalog schema: `https://devcentr.org/a2ui/catalogs/agent-changelog/v1/catalog.json`
+* SolidJS v2.0+ renderer: `@a2ui/solid`
+
+== Domain components
+
+`MetricCard`, `ActivityBarChart`, `SparklineChart`, `BreakdownChart`, `TimelineEntry`, `DiffStat`, `CommitPill`, `TopicBreadcrumb`, `HierarchyTree`, `BadgeStrip`, `CodeBlock`, and `StatusBanner` — alongside all 18 A2UI Basic Catalog v1 components and declarative `VegaChart` SVG rendering.

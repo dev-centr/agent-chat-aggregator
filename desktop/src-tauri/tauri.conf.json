@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Agent Chat Aggregator",
+  "version": "0.1.0",
+  "identifier": "org.devcentr.agentchataggregator",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1435",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Agent Chat Aggregator",
+        "width": 1220,
+        "height": 800,
+        "minWidth": 720,
+        "minHeight": 480,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: https: asset: http://asset.localhost; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "publisher": "DevCentr",
+    "homepage": "https://docs.devcentr.org/tools/agent-chat-aggregator/",
+    "category": "DeveloperTool",
+    "shortDescription": "Master aggregate changelog and hierarchical topic timelines for AI agent work.",
+    "copyright": "Copyright (c) 2026 DevCentr",
+    "license": "MIT",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}

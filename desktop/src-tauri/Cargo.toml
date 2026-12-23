@@ -1,0 +1,24 @@
+[package]
+name = "agent-chat-aggregator-desktop"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "agent_chat_aggregator_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+app-essentials = { git = "https://github.com/dev-centr/app-essentials.git", rev = "ea359818b357652d000018c0b19161c1534e892d", features = ["tauri"] }
+
+[profile.release]
+strip = true
+lto = "thin"

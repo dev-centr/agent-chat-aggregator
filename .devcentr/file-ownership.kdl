@@ -1,0 +1,27 @@
+// Config and managed file ownership manifest (skill: config-file-ownership)
+owner "agent-chat-aggregator" {
+  file "VERSION" {
+    scope "sole"
+    role "Single source of truth for the Agent Chat Aggregator release version."
+  }
+  file "help.kdl" {
+    scope "sole"
+    role "Authored FreeCLI help manual rendered by prohelp."
+  }
+  file "stores.kdl" {
+    scope "sole"
+    role "User-local multi-level store subscriptions (personal/org/team backends; never contains secret values)."
+  }
+  file ".devcentr/fonts.kdl" {
+    scope "sole"
+    role "Project typography lock pinning self-hosted Fontsource faces."
+  }
+  file "packaging/installer.kdl" {
+    scope "sole"
+    role "Ibex NSIS Windows installer manifest."
+  }
+  file "packaging/contract.kdl" {
+    scope "sole"
+    role "Ibex packaging contract metadata."
+  }
+}

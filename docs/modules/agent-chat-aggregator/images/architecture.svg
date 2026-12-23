@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Chat Aggregator Architecture</title>
+  <desc id="desc">Multi-agent inputs flow through SHA-256 deduplication into SQLite WAL storage synchronized across personal, org, Google Drive, and HTTP stores, then render via A2UI v1.0 surfaces in SolidJS v2 and Tauri v2.</desc>
+  <style>
+    :root { --bg: #f4f5f7; --card: #ffffff; --border: #cfd5df; --ink: #1e2430; --muted: #525d70; --accent: #2f6f6d; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #16191f; --card: #20242c; --border: #363c48; --ink: #eef0f4; --muted: #a6b0c0; --accent: #52a3a0; } }
+    rect.bg { fill: var(--bg); }
+    rect.box { fill: var(--card); stroke: var(--border); stroke-width: 1.5; rx: 8; }
+    rect.accent { fill: var(--card); stroke: var(--accent); stroke-width: 2; rx: 8; }
+    text { font-family: system-ui, -apple-system, sans-serif; fill: var(--ink); }
+    text.h { font-size: 13px; font-weight: 600; }
+    text.s { font-size: 11px; fill: var(--muted); }
+    path.wire { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+  </style>
+  <rect class="bg" x="0" y="0" width="880" height="280" rx="10" />
+  <rect class="box" x="28" y="34" width="170" height="58" />
+  <text class="h" x="113" y="59" text-anchor="middle">Agent Harnesses</text>
+  <text class="s" x="113" y="77" text-anchor="middle">CLI --json / Chat Atlas</text>
+
+  <rect class="box" x="28" y="112" width="170" height="58" />
+  <text class="h" x="113" y="137" text-anchor="middle">Synced Folders</text>
+  <text class="s" x="113" y="155" text-anchor="middle">GDrive / OneDrive / Syncthing</text>
+
+  <rect class="box" x="28" y="190" width="170" height="58" />
+  <text class="h" x="113" y="215" text-anchor="middle">Cloud Stores</text>
+  <text class="s" x="113" y="233" text-anchor="middle">Drive API v3 / HTTP serve</text>
+
+  <rect class="accent" x="270" y="68" width="220" height="144" />
+  <text class="h" x="380" y="100" text-anchor="middle">D + tgc Engine</text>
+  <text class="s" x="380" y="122" text-anchor="middle">SHA-256 entry_hash dedup</text>
+  <text class="s" x="380" y="142" text-anchor="middle">SQLite WAL + FTS5</text>
+  <text class="s" x="380" y="162" text-anchor="middle">Topics: scope/project/topic</text>
+  <text class="s" x="380" y="182" text-anchor="middle">HTTP :17390 + SSE + Pipe</text>
+
+  <rect class="box" x="562" y="42" width="290" height="86" />
+  <text class="h" x="707" y="72" text-anchor="middle">A2UI v1.0 Surface Generator</text>
+  <text class="s" x="707" y="94" text-anchor="middle">agent-changelog/v1 catalog (12 components)</text>
+  <text class="s" x="707" y="112" text-anchor="middle">Home analytics · Timelines · Entry pages</text>
+
+  <rect class="box" x="562" y="152" width="290" height="86" />
+  <text class="h" x="707" y="182" text-anchor="middle">Tauri v2 + SolidJS v2 Client</text>
+  <text class="s" x="707" y="204" text-anchor="middle">@a2ui/solid · solid-ui · Day/Dusk themes</text>
+  <text class="s" x="707" y="222" text-anchor="middle">3 Lenses: Topic · Harness · Machine</text>
+
+  <path class="wire" d="M198 63 L234 63 L234 118 L270 118" />
+  <path class="wire" d="M198 141 L270 141" />
+  <path class="wire" d="M198 219 L234 219 L234 164 L270 164" />
+  <path class="wire" d="M490 120 L526 120 L526 85 L562 85" />
+  <path class="wire" d="M707 128 L707 152" />
+  <path class="wire" d="M490 164 L526 164 L526 195 L562 195" />
+</svg>

@@ -1,0 +1,9 @@
+contract {
+    id "org.devcentr.AgentChatAggregator"
+    name "Agent Chat Aggregator"
+    version "0.1.0"
+    channel "stable"
+    engine "engine/agent-chat-aggregator.exe"
+    gui "AgentChatAggregator.exe"
+    update-feed "https://github.com/dev-centr/agent-chat-aggregator/releases/latest/download/latest.json"
+}

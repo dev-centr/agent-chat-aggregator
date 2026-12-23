@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  d-engine:
+    name: D Engine (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+      - name: Run unit tests
+        run: dub test --compiler=ldc2 --config=unittest
+      - name: Build application
+        run: dub build --compiler=ldc2 --build=release --config=application
+
+  frontend-and-rust:
+    name: Frontend & Tauri (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.22.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Test @a2ui/solid
+        run: pnpm --filter @a2ui/solid test
+      - name: Build desktop frontend
+        run: pnpm --filter agent-chat-aggregator-desktop build
+      - name: Check Cargo manifest
+        working-directory: desktop/src-tauri
+        run: cargo check

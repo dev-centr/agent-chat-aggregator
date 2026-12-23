@@ -1,0 +1,7 @@
+= 2026-12-23 — v0.1.0 initial release
+
+* Added D + `tgc` + `prohelp` + dynamic SQLite3 FTS5 backend (`agent-chat-aggregator`) with SHA-256 deduplication across multi-level stores (`local`, `folder`, `gdrive`, `http`).
+* Added canonical `<scope>/<project>/<topic...>` schema with progressive concretization, alias resolution, secondary `alsoIn` links, and 3 locked lenses (`By Topic`, `By Harness`, `By Machine`).
+* Added `dev-centr/a2ui` fork with `agent-changelog/v1` catalog and SolidJS v2.0+ renderer (`@a2ui/solid`).
+* Added Tauri v2 + SolidJS v2 + `solid-ui` desktop shell with neutral Day/Dusk defaults via `@devcentr/theme-engine`, WebMCP tools, revisitable What's new changelog, and `app-essentials` Updates & Diagnostics.
+* Added Ibex NSIS Windows installer packaging, Dockerfile for cloud hosting, GitHub Actions CI/release pipelines, and FreeCLI `agent-chat-aggregator` agent skill.
