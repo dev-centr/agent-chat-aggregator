@@ -16,7 +16,7 @@ pub(crate) fn port() -> u16 {
         .ok()
         .and_then(|v| v.parse().ok())
         .filter(|p| *p != 0)
-        .unwrap_or(17390)
+        .unwrap_or(17395)
 }
 
 pub(crate) fn base() -> String {

@@ -3,7 +3,7 @@ import releasesData from "~/data/releases.json";
 import { openExternalUrl } from "~/lib/api";
 import { Button } from "~/components/ui/button";
 
-export const CURRENT_VERSION = "0.1.0";
+export const CURRENT_VERSION = "0.1.1";
 const SEEN_KEY = "aca-last-seen-changelog-version";
 const AUTO_SHOW_KEY = "aca-show-whats-new-after-update";
 

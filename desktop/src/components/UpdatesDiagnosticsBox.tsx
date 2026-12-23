@@ -1,5 +1,6 @@
 import { onSettled, Show } from "solid-js";
 import { isTauri, openExternalUrl } from "~/lib/api";
+import { CURRENT_VERSION } from "~/components/WhatsNewPanel";
 
 export function UpdatesDiagnosticsBox() {
   let hostEl: HTMLDivElement | undefined;
@@ -39,7 +40,7 @@ export function UpdatesDiagnosticsBox() {
           <div class="grid gap-3 md:grid-cols-3">
             <div class="dc-ud-card">
               <h4 class="text-sm font-semibold">Version &amp; Updates</h4>
-              <p class="mt-1 font-mono text-xs text-[hsl(var(--text-muted))]">v0.1.0 (web / cloud host)</p>
+              <p class="mt-1 font-mono text-xs text-[hsl(var(--text-muted))]">v{CURRENT_VERSION} (web / cloud host)</p>
               <p class="mt-2 text-xs text-[hsl(var(--text-muted))]">Update the container or binary on the host server.</p>
             </div>
             <div class="dc-ud-card">

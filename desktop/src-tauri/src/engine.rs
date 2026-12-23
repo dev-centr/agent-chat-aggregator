@@ -16,7 +16,10 @@ pub(crate) fn engine_alive() -> bool {
         .get(&url)
         .set("Connection", "close")
         .call()
-        .map(|r| r.status() == 200)
+        .ok()
+        .filter(|r| r.status() == 200)
+        .and_then(|r| r.into_json::<serde_json::Value>().ok())
+        .map(|v| v.get("service").and_then(|s| s.as_str()) == Some("agent-chat-aggregator"))
         .unwrap_or(false)
 }
 

@@ -15,7 +15,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       "/v1": {
-        target: "http://127.0.0.1:17390",
+        target: "http://127.0.0.1:17395",
         changeOrigin: true,
       },
     },

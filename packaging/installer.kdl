@@ -1,7 +1,7 @@
 // Ibex installer project (dev-centr/ibex-install-builder).
 installer {
     name "Agent Chat Aggregator"
-    version "0.1.0"
+    version "0.1.1"
     id "org.devcentr.AgentChatAggregator"
     publisher "DevCentr"
     description "Master aggregate changelog and hierarchical topic timeline for AI agent work."

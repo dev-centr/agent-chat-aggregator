@@ -102,7 +102,7 @@ command "agent-chat-aggregator" {
         agent-chat-aggregator engine status [--json]
         agent-chat-aggregator engine stop [--json]
 
-        Listens on 127.0.0.1:17390 (override ACA_HTTP_PORT) and Named Pipe \\\\.\\pipe\\devcentr-agent-chat-aggregator-v1.
+        Listens on 127.0.0.1:17395 (override ACA_HTTP_PORT) and Named Pipe \\\\.\\pipe\\devcentr-agent-chat-aggregator-v1.
         """
     }
 
@@ -127,7 +127,7 @@ command "agent-chat-aggregator" {
     summary "Environment variables"
     content """
       ACA_DATA_DIR       override directory containing aggregator.db and stores.kdl
-      ACA_HTTP_PORT      default HTTP port for engine/serve (default 17390)
+      ACA_HTTP_PORT      default HTTP port for engine/serve (default 17395)
       ACA_AUTH_TOKEN     optional Bearer token for cloud-hosted serve instances
       ACA_GDRIVE_TOKEN   default env var name read by gdrive store backends
       """

@@ -2,6 +2,29 @@
   "app": "Agent Chat Aggregator",
   "releases": [
     {
+      "version": "0.1.1",
+      "summary": "Fixes the desktop release build so the SolidJS frontend is embedded directly inside the Tauri binary instead of expecting a local dev server.",
+      "fullNotesHost": "GitHub",
+      "fullNotesUrl": "https://github.com/dev-centr/agent-chat-aggregator/releases/tag/v0.1.1",
+      "items": [
+        {
+          "icon": "shield",
+          "title": "Embedded desktop frontend assets",
+          "body": "Desktop installers now build through Tauri CLI (--no-bundle) with custom-protocol asset bundling enabled, loading the UI directly from embedded assets with no localhost dev server required."
+        },
+        {
+          "icon": "layers",
+          "title": "Windows executable metadata and icon resources",
+          "body": "Release desktop binaries now run Tauri's Windows resource pass so executable version metadata and icon resources match the installer."
+        },
+        {
+          "icon": "database",
+          "title": "Collision-free default engine port (17395)",
+          "body": "Moved the default loopback engine port from 17390 to 17395 so Agent Chat Aggregator runs cleanly alongside DevCentr PackageHub (17390) and verifies engine identity on /v1/health."
+        }
+      ]
+    },
+    {
       "version": "0.1.0",
       "summary": "Initial release with deduplicated multi-level stores, progressive hierarchical topic timelines, neutral Day/Dusk themes, and an A2UI v1.0 SolidJS renderer.",
       "fullNotesHost": "GitHub",

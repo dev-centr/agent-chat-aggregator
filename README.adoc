@@ -14,7 +14,7 @@ image::docs/modules/agent-chat-aggregator/images/architecture.svg[Agent Chat Agg
 * **Multi-level deduplicated stores:** subscribe simultaneously to `personal`, `org`, `team`, and `domain` stores backed by local SQLite, synced folders (Google Drive for Desktop, OneDrive, Syncthing), Google Drive REST API v3, or cloud-hosted HTTP instances. Deduplicated by SHA-256 `entry_hash`; view state clears globally across every subscribed store.
 * **A2UI v1.0 + SolidJS v2.0+ renderer (`@a2ui/solid`):** home analytics, charts, timeline cards, and entry detail pages render directly from declarative A2UI v1.0 surfaces using the `agent-changelog/v1` catalog (forked at `dev-centr/a2ui`).
 * **Neutral default themes:** ships with `@devcentr/theme-engine` defaulting to cool near-neutral `Day` (light) and `Dusk` (dark).
-* **Performant D + `tgc` backend:** runs both as a detached local engine for the Tauri v2 desktop app (`127.0.0.1:17390` + Named Pipe) and as a cloud/Docker server (`agent-chat-aggregator serve`).
+* **Performant D + `tgc` backend:** runs both as a detached local engine for the Tauri v2 desktop app (`127.0.0.1:17395` + Named Pipe) and as a cloud/Docker server (`agent-chat-aggregator serve`).
 
 == Quick start
 
@@ -44,5 +44,5 @@ pnpm --filter agent-chat-aggregator-desktop build
 [source,bash]
 ----
 docker build -t agent-chat-aggregator .
-docker run -d -p 17390:17390 -v aca-data:/data -e ACA_AUTH_TOKEN=replace-me agent-chat-aggregator
+docker run -d -p 17395:17395 -v aca-data:/data -e ACA_AUTH_TOKEN=replace-me agent-chat-aggregator
 ----

@@ -24,7 +24,7 @@ WORKDIR /srv/aca
 COPY --from=engine /src/agent-chat-aggregator /usr/local/bin/agent-chat-aggregator
 COPY --from=web /app/desktop/dist /srv/aca/web
 ENV ACA_DATA_DIR=/data
-ENV ACA_HTTP_PORT=17390
+ENV ACA_HTTP_PORT=17395
 VOLUME ["/data"]
-EXPOSE 17390
-CMD ["agent-chat-aggregator", "serve", "--host", "0.0.0.0", "--port", "17390", "--static-dir", "/srv/aca/web", "--auth-token-env", "ACA_AUTH_TOKEN"]
+EXPOSE 17395
+CMD ["agent-chat-aggregator", "serve", "--host", "0.0.0.0", "--port", "17395", "--static-dir", "/srv/aca/web", "--auth-token-env", "ACA_AUTH_TOKEN"]

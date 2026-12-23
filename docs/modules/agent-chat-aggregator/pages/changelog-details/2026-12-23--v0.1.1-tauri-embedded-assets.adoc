@@ -1,0 +1,7 @@
+= 2026-12-23 — v0.1.1 Tauri embedded assets fix
+
+* Switched `scripts/build-payload.ps1` from raw `cargo build --release` to `pnpm exec tauri build --no-bundle` so Tauri v2 builds with `custom-protocol` asset embedding instead of falling back to `devUrl` (`http://localhost:1435`).
+* Added a post-build check in `scripts/build-payload.ps1` that rejects release desktop binaries containing `http://localhost:1435`, and honored `CARGO_TARGET_DIR` when locating build outputs.
+* Ensured Tauri's Windows resource pass embeds version metadata and icon resources matching `0.1.1`.
+* Replaced the hardcoded `v0.1.0` label in `UpdatesDiagnosticsBox.tsx` web fallback with `CURRENT_VERSION`.
+* Moved the default loopback engine port from `17390` to `17395` to avoid colliding with DevCentr PackageHub (`pkghub.exe` on `17390`), and verified `service == "agent-chat-aggregator"` on `/v1/health` in `desktop/src-tauri/src/engine.rs`.
