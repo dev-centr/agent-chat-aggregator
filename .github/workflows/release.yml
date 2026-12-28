@@ -70,9 +70,21 @@ jobs:
   winget:
     needs: [publish]
     runs-on: windows-latest
-    if: ${{ secrets.WINGET_TOKEN != '' }}
     steps:
-      - uses: vedantmgoyal9/winget-releaser@v2
+      - name: Check WINGET_TOKEN
+        id: gate
+        shell: pwsh
+        env:
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          if ([string]::IsNullOrEmpty($env:WINGET_TOKEN)) {
+            Write-Host "::warning::WINGET_TOKEN is not set; skipping WinGet PR."
+            "ok=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          } else {
+            "ok=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          }
+      - if: steps.gate.outputs.ok == 'true'
+        uses: vedantmgoyal9/winget-releaser@v2
         with:
           identifier: DevCentr.AgentChatAggregator
           release-tag: ${{ github.ref_name }}
