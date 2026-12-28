@@ -22,7 +22,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: pnpm
       - name: Verify version consistency
         shell: pwsh
         run: ./scripts/stamp-version.ps1
