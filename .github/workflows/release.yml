@@ -33,11 +33,10 @@ jobs:
       - name: Install Ibex
         shell: pwsh
         run: |
-          $tag = "v0.2.0"
-          $zip = "$env:TEMP\ibex.zip"
-          Invoke-WebRequest -Uri "https://github.com/dev-centr/ibex-install-builder/releases/download/$tag/ibex-windows-x64.zip" -OutFile $zip
-          Expand-Archive -Force $zip "$env:TEMP\ibex"
-          echo "$env:TEMP\ibex" >> $env:GITHUB_PATH
+          $ibexDir = "$env:TEMP\ibex"
+          New-Item -ItemType Directory -Force -Path $ibexDir | Out-Null
+          Invoke-WebRequest -Uri "https://github.com/dev-centr/ibex-install-builder/releases/download/v0.4.0/ibex-windows-amd64.exe" -OutFile "$ibexDir\ibex.exe"
+          echo $ibexDir >> $env:GITHUB_PATH
       - name: Build NSIS installer
         shell: pwsh
         run: ./scripts/build-installer.ps1 -Plugin nsis -SkipPayload
