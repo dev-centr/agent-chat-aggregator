@@ -30,13 +30,24 @@ jobs:
       - name: Build payload
         shell: pwsh
         run: ./scripts/build-payload.ps1
+      - name: Install NSIS
+        shell: pwsh
+        run: |
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            choco install nsis -y --no-progress
+          }
+          if (Test-Path "C:\Program Files (x86)\NSIS") {
+            "C:\Program Files (x86)\NSIS" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
       - name: Install Ibex
         shell: pwsh
         run: |
           $ibexDir = "$env:TEMP\ibex"
           New-Item -ItemType Directory -Force -Path $ibexDir | Out-Null
           Invoke-WebRequest -Uri "https://github.com/dev-centr/ibex-install-builder/releases/download/v0.4.0/ibex-windows-amd64.exe" -OutFile "$ibexDir\ibex.exe"
-          echo $ibexDir >> $env:GITHUB_PATH
+          Invoke-WebRequest -Uri "https://github.com/dev-centr/ibex-install-builder/releases/download/v0.4.0/osh-shim-windows-amd64.exe" -OutFile "$ibexDir\osh-shim.exe"
+          $ibexDir | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          "OSH_SHIM_STUB=$ibexDir\osh-shim.exe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Build NSIS installer
         shell: pwsh
         run: ./scripts/build-installer.ps1 -Plugin nsis -SkipPayload
@@ -69,24 +80,32 @@ jobs:
     needs: [publish]
     runs-on: windows-latest
     steps:
-      - name: Check WINGET_TOKEN
+      - name: Check WINGET_TOKEN and winget-pkgs registration
         id: gate
         shell: pwsh
         env:
           WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if ([string]::IsNullOrEmpty($env:WINGET_TOKEN)) {
             Write-Host "::warning::WINGET_TOKEN is not set; skipping WinGet PR."
             "ok=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          } else {
-            "ok=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+            exit 0
           }
+          gh api "repos/microsoft/winget-pkgs/contents/manifests/d/DevCentr/AgentChatAggregator" --silent 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::warning::DevCentr.AgentChatAggregator is not in microsoft/winget-pkgs yet (initial submission pending); skipping WinGet PR."
+            "ok=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+            exit 0
+          }
+          "ok=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
       - if: steps.gate.outputs.ok == 'true'
         uses: vedantmgoyal9/winget-releaser@v2
         with:
           identifier: DevCentr.AgentChatAggregator
           release-tag: ${{ github.ref_name }}
           token: ${{ secrets.WINGET_TOKEN }}
+          fork-user: AMDphreak
 
   homebrew:
     needs: [publish]
