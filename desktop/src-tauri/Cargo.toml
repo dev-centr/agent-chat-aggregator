@@ -17,7 +17,7 @@ tauri-plugin-single-instance = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ureq = { version = "2", features = ["json"] }
-app-essentials = { git = "https://github.com/dev-centr/app-essentials.git", rev = "ea359818b357652d000018c0b19161c1534e892d", features = ["tauri"] }
+app-essentials = { git = "https://github.com/dev-centr/app-essentials.git", rev = "5139c380c3de1af495e0ffd4664adc155f89bc7d", features = ["tauri"] }
 
 [profile.release]
 strip = true
