@@ -1,7 +1,7 @@
 contract {
     id "org.devcentr.AgentChatAggregator"
     name "Agent Chat Aggregator"
-    version "0.1.6"
+    version "0.1.7"
     channel "stable"
     engine "engine/agent-chat-aggregator.exe"
     gui "AgentChatAggregator.exe"
