@@ -1,6 +1,7 @@
 //! Agent Chat Aggregator desktop: thin Tauri v2 host over the detached D + tgc engine.
 
 mod engine;
+mod window_focus;
 
 use std::net::SocketAddr;
 use std::time::Duration;
@@ -127,8 +128,7 @@ pub fn run() {
         builder = builder.plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
             use tauri::Manager;
             if let Some(win) = app.get_webview_window("main") {
-                let _ = win.show();
-                let _ = win.set_focus();
+                window_focus::focus_and_pulse(&win, 0x38BDF8);
             }
         }));
     }
