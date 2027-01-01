@@ -1,0 +1,9 @@
+= 2027-01-01 — quieter DUI buttons
+:navtitle: Quieter DUI buttons
+:page-audience: people who run Agent Chat Aggregator
+:page-usage-context: changelog detail
+:page-orig-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-edited: 2027-01-01
+
+Accent and destructive buttons use the quieter tinted DUI action style, so dark mode no longer inverts them to a high-contrast block.
