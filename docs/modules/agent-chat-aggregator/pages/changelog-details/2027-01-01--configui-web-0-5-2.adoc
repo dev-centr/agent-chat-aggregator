@@ -1,0 +1,9 @@
+= 2027-01-01 — configui-web 0.5.2
+:navtitle: configui-web 0.5.2
+:page-audience: people who run Agent Chat Aggregator
+:page-usage-context: changelog detail
+:page-orig-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-edited: 2027-01-01
+
+Pinned `@devcentr/configui-web` to configui-binders `eb4d571` (`0.5.2`).
