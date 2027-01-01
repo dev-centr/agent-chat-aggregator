@@ -1,6 +1,12 @@
 = Changelog
 :changelog-scope: component
 
+== 2027-01-01
+
+=== Depend on DUI 0.8.20
+
+* Bumped the DUI pin to `0.8.20` so app borders stay untinted by default.
+
 * xref:changelog-details/2027-01-01--quieter-dui-buttons.adoc[2027-01-01 — quieter DUI buttons]
 
 * xref:changelog-details/2027-01-01--v0.1.8-file-manager-launch.adoc[2027-01-01 — v0.1.8 file-manager launch notice]
