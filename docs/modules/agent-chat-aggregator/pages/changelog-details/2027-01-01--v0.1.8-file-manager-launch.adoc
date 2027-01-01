@@ -6,4 +6,4 @@
 :page-last-author: name=Ryan Johnson; harness=Cursor; model=Composer
 :page-last-edited: 2027-01-01
 
-Starting the command from a file manager shows a notice window with the command output. `serve` keeps running after the notice is closed.
+Starting the command from a file manager shows a notice window with the command output. `serve` keeps running after the notice is closed. The notice stays open after the command exits, with the captured output still readable.
