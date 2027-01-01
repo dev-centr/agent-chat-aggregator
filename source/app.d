@@ -1,6 +1,8 @@
 module app;
 
 import tgc.gcobj;
+import dui.cli_launch : CliLaunchSpec;
+import dui.window.cli_launch_window : runCliWithLaunchWindow, runServiceWithLaunchWindow;
 
 import std.stdio : stderr;
 
@@ -13,6 +15,16 @@ import aca.version_info : APP_VERSION;
 private immutable string embeddedHelpKdl = import("help.kdl");
 
 int main(string[] args)
+{
+	CliLaunchSpec spec;
+	spec.toolName = "Agent Chat Aggregator";
+	bool serving = args.length >= 2 && args[1] == "serve";
+	if (serving)
+		return runServiceWithLaunchWindow(spec, () => runAggregatorCli(args));
+	return runCliWithLaunchWindow(spec, () => runAggregatorCli(args));
+}
+
+int runAggregatorCli(string[] args)
 {
 	// Skip help intercept on bare `--version` / `-V` so CI and callers get clean SemVer output.
 	if (args.length >= 2 && (args[1] == "--version" || args[1] == "-V"))

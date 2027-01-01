@@ -1,0 +1,9 @@
+= 2027-01-01 — v0.1.8 file-manager launch notice
+:navtitle: v0.1.8 file-manager launch
+:page-audience: people who run Agent Chat Aggregator
+:page-usage-context: changelog detail
+:page-orig-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=Composer
+:page-last-edited: 2027-01-01
+
+Starting the command from a file manager shows a notice window with the command output. `serve` keeps running after the notice is closed.

@@ -1,6 +1,7 @@
 = Changelog
 :changelog-scope: component
 
+* xref:changelog-details/2027-01-01--v0.1.8-file-manager-launch.adoc[2027-01-01 — v0.1.8 file-manager launch notice]
 * xref:changelog-details/2026-12-31--v0.1.7-update-cascade.adoc[2026-12-31 — v0.1.7 update cascade and storefront opt-out]
 * xref:changelog-details/2026-12-23--v0.1.1-tauri-embedded-assets.adoc[2026-12-23 — v0.1.1 Tauri embedded assets fix]
 * xref:changelog-details/2026-12-23--initial-release.adoc[2026-12-23 — v0.1.0 initial release]
