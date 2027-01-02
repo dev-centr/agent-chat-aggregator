@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@a2ui/solid": "workspace:*",
-    "@devcentr/app-essentials": "github:dev-centr/app-essentials#5139c380c3de1af495e0ffd4664adc155f89bc7d",
+    "@devcentr/app-essentials": "github:dev-centr/app-essentials#3df3ad92e0afa667d8a9c94955251897838d75c2",
     "@devcentr/configui-web": "github:dev-centr/configui-binders#eb4d57189b748e8300d5b1d6196118043346cd2c&path:/web",
     "@devcentr/theme-engine": "github:dev-centr/theme-engine#1677bad7ce12e3da1d26441cf056d34001133f29",
     "@fontsource-variable/jetbrains-mono": "^5.2.5",
